@@ -1,0 +1,533 @@
+```react
+import React, { useState } from 'react';
+import { ShoppingBag, Heart, Search, Menu, Filter } from 'lucide-react';
+
+// Banco de dados simulado de produtos com imagens de alta qualidade
+const PRODUCTS = [
+  {
+    id: 1,
+    name: 'Vestido Midi de Verão',
+    price: 'R$ 199,90',
+    category: 'Vestidos',
+    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 2,
+    name: 'Blusa de Linho Clássica',
+    price: 'R$ 129,90',
+    category: 'Blusas',
+    image: 'https://images.unsplash.com/photo-1550639525-c97d455acf70?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 3,
+    name: 'Calça Jeans Skinny',
+    price: 'R$ 159,90',
+    category: 'Calças',
+    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 4,
+    name: 'Jaqueta de Couro',
+    price: 'R$ 349,90',
+    category: 'Casacos',
+    image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 5,
+    name: 'Vestido Longo Estampado',
+    price: 'R$ 259,90',
+    category: 'Vestidos',
+    image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 6,
+    name: 'Saia Plissada',
+    price: 'R$ 139,90',
+    category: 'Saias',
+    image: 'https://images.unsplash.com/photo-1583496940315-6101c70e30d0?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 7,
+    name: 'T-shirt Básica Algodão',
+    price: 'R$ 69,90',
+    category: 'Blusas',
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 8,
+    name: 'Sobretudo de Lã',
+    price: 'R$ 499,90',
+    category: 'Casacos',
+    image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 9,
+    name: 'Tricô Gola Alta',
+    price: 'R$ 189,90',
+    category: 'Casacos',
+    image: 'https://images.unsplash.com/photo-1610425026943-4f961f744eeb?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 10,
+    name: 'Vestido de Festa Preto',
+    price: 'R$ 399,90',
+    category: 'Vestidos',
+    image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 11,
+    name: 'Calça Pantalona',
+    price: 'R$ 179,90',
+    category: 'Calças',
+    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 12,
+    name: 'Cropped de Renda',
+    price: 'R$ 89,90',
+    category: 'Blusas',
+    image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'
+  }
+];
+
+const CATEGORIES = ['Todos', 'Vestidos', 'Blusas', 'Calças', 'Casacos', 'Saias'];
+
+const MENS_PRODUCTS = [
+  {
+    id: 301,
+    name: 'Camiseta Básica Algodão',
+    price: 'R$ 59,90',
+    category: 'Camisetas',
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 302,
+    name: 'Calça Jeans Slim',
+    price: 'R$ 149,90',
+    category: 'Calças',
+    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 303,
+    name: 'Jaqueta Bomber',
+    price: 'R$ 289,90',
+    category: 'Casacos',
+    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 304,
+    name: 'Bermuda Sarja',
+    price: 'R$ 119,90',
+    category: 'Bermudas',
+    image: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 305,
+    name: 'Camisa Social Oxford',
+    price: 'R$ 179,90',
+    category: 'Camisas',
+    image: 'https://images.unsplash.com/photo-1596755094514-f87e32f85e23?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 306,
+    name: 'Moletom com Capuz',
+    price: 'R$ 199,90',
+    category: 'Casacos',
+    image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80'
+  }
+];
+
+const MENS_CATEGORIES = ['Todos', 'Camisetas', 'Camisas', 'Calças', 'Bermudas', 'Casacos'];
+
+const IPHONES = [
+  {
+    id: 207,
+    name: 'iPhone 17',
+    price: 'R$ 9.395,00',
+    category: 'Lançamento',
+    image: 'https://images.unsplash.com/photo-1695048064977-8025211910bc?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 206,
+    name: 'iPhone 16 Pro Max 256GB',
+    price: 'R$ 5.899,00',
+    category: 'Lançamento',
+    image: 'https://images.unsplash.com/photo-1695048035129-b472e35f9dd2?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 205,
+    name: 'iPhone 16 128GB',
+    price: 'R$ 5.099,00',
+    category: 'Lançamento',
+    image: ''
+  },
+  {
+    id: 201,
+    name: 'iPhone 15 Pro Max 256GB',
+    price: 'R$ 4.895,00',
+    category: 'Lançamento',
+    image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 203,
+    name: 'iPhone 14 128GB',
+    price: 'R$ 2.664,00',
+    category: 'Oferta',
+    image: 'https://images.unsplash.com/photo-1663465373090-b08f4c3986a4?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 204,
+    name: 'iPhone 13 128GB',
+    price: 'R$ 2.099,00',
+    category: 'Custo-benefício',
+    image: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=800&q=80'
+  }
+];
+
+export default function App() {
+  const [activePage, setActivePage] = useState('roupas');
+  const [activeCategory, setActiveCategory] = useState('Todos');
+  const [activeMensCategory, setActiveMensCategory] = useState('Todos');
+
+  const filteredProducts = activeCategory === 'Todos' 
+    ? PRODUCTS 
+    : PRODUCTS.filter(product => product.category === activeCategory);
+
+  const filteredMensProducts = activeMensCategory === 'Todos'
+    ? MENS_PRODUCTS
+    : MENS_PRODUCTS.filter(product => product.category === activeMensCategory);
+
+  const handleImageError = (e) => {
+    e.target.src = `https://placehold.co/600x800/f3f4f6/a1a1aa?text=Imagem+Indispon%C3%ADvel`;
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-50 font-sans text-neutral-900">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-4">
+              <button className="p-2 -ml-2 text-neutral-500 hover:text-neutral-900 lg:hidden">
+                <Menu size={24} />
+              </button>
+              <div className="flex flex-col">
+                <div className="flex flex-col">
+                  <h1 className="text-2xl font-bold tracking-tight text-neutral-900 font-serif leading-none">
+                    Diana Modas
+                  </h1>
+                  <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-sans mt-0.5">
+                    Eletrônicos
+                  </span>
+                </div>
+                <div className="lg:hidden flex gap-3 mt-1.5 text-xs">
+                   <button onClick={() => setActivePage('roupas')} className={`${activePage === 'roupas' ? 'text-rose-500 font-bold' : 'text-neutral-500'}`}>Feminino</button>
+                   <button onClick={() => setActivePage('masculino')} className={`${activePage === 'masculino' ? 'text-blue-600 font-bold' : 'text-neutral-500'}`}>Masculino</button>
+                   <button onClick={() => setActivePage('iphones')} className={`${activePage === 'iphones' ? 'text-rose-500 font-bold' : 'text-neutral-500'}`}>iPhones</button>
+                </div>
+              </div>
+            </div>
+            
+            <div className="hidden lg:flex space-x-8">
+              <button onClick={() => setActivePage('roupas')} className={`transition font-medium ${activePage === 'roupas' ? 'text-rose-500' : 'text-neutral-900 hover:text-rose-500'}`}>Feminino</button>
+              <button onClick={() => setActivePage('masculino')} className={`transition font-medium ${activePage === 'masculino' ? 'text-blue-600' : 'text-neutral-900 hover:text-blue-600'}`}>Masculino</button>
+              <button onClick={() => setActivePage('iphones')} className={`transition font-medium ${activePage === 'iphones' ? 'text-rose-500' : 'text-neutral-900 hover:text-rose-500'}`}>iPhones</button>
+              <a href="#" className="text-neutral-900 hover:text-rose-500 transition font-medium">Promoções</a>
+            </div>
+
+            <div className="flex items-center gap-2 sm:gap-4">
+              <button className="p-2 text-neutral-500 hover:text-neutral-900 transition">
+                <Search size={20} />
+              </button>
+              <button className="p-2 text-neutral-500 hover:text-rose-500 transition hidden sm:block">
+                <Heart size={20} />
+              </button>
+              <button className="p-2 text-neutral-500 hover:text-neutral-900 transition relative">
+                <ShoppingBag size={20} />
+                <span className="absolute top-1 right-1 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {activePage === 'roupas' ? (
+        <>
+          {/* Hero Section */}
+          <div className="bg-rose-100 py-16 sm:py-24 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
+              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-neutral-900 mb-4">
+                Coleção Outono/Inverno
+              </h2>
+              <p className="text-lg text-neutral-700 max-w-xl mb-8 mx-auto sm:mx-0">
+                Descubra as novas tendências que preparamos para você. Conforto, estilo e elegância em cada peça.
+              </p>
+              <button className="bg-neutral-900 text-white px-8 py-3 rounded-full font-medium hover:bg-neutral-800 transition transform hover:scale-105">
+                Ver Coleção Completa
+              </button>
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            {/* Filters */}
+            <div className="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+              <h3 className="text-2xl font-semibold">Nossas Peças</h3>
+              
+              <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 hide-scrollbar">
+                <Filter size={18} className="text-neutral-400 mr-2 shrink-0 hidden sm:block" />
+                {CATEGORIES.map(category => (
+                  <button
+                    key={category}
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                      activeCategory === category 
+                        ? 'bg-neutral-900 text-white' 
+                        : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Product Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              {filteredProducts.map((product) => (
+                <div key={product.id} className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                  {/* Image Container */}
+                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img
+                      src={product.image}
+                      alt={`Foto de ${product.name}`}
+                      onError={handleImageError}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    
+                    {/* Overlay actions */}
+                    <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-gradient-to-t from-black/60 to-transparent flex justify-center gap-3">
+                      <button className="bg-white/90 backdrop-blur text-neutral-900 p-3 rounded-full hover:bg-white hover:text-rose-500 transition-colors shadow-lg">
+                        <Heart size={20} />
+                      </button>
+                      <button className="bg-rose-500 text-white px-6 py-3 rounded-full font-medium hover:bg-rose-600 transition-colors shadow-lg flex-1 flex items-center justify-center gap-2">
+                        <ShoppingBag size={18} />
+                        Adicionar
+                      </button>
+                    </div>
+                    
+                    {/* Category Badge */}
+                    <div className="absolute top-4 left-4 bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full text-neutral-700">
+                      {product.category}
+                    </div>
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="p-5 flex flex-col flex-1">
+                    <h4 className="text-lg font-medium text-neutral-900 mb-1">{product.name}</h4>
+                    <div className="flex justify-between items-center mt-auto pt-2">
+                      <span className="text-xl font-bold text-neutral-900">{product.price}</span>
+                      <div className="flex gap-1">
+                        {/* Color indicators mock */}
+                        <span className="w-4 h-4 rounded-full border border-neutral-200 bg-black"></span>
+                        <span className="w-4 h-4 rounded-full border border-neutral-200 bg-white"></span>
+                        <span className="w-4 h-4 rounded-full border border-neutral-200 bg-rose-200"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Empty State */}
+            {filteredProducts.length === 0 && (
+              <div className="text-center py-20">
+                <p className="text-neutral-500 text-lg">Nenhuma peça encontrada nesta categoria.</p>
+                <button 
+                  onClick={() => setActiveCategory('Todos')}
+                  className="mt-4 text-rose-500 font-medium hover:underline"
+                >
+                  Ver todas as roupas
+                </button>
+              </div>
+            )}
+          </main>
+        </>
+      ) : activePage === 'masculino' ? (
+        <>
+          {/* Mens Hero Section */}
+          <div className="bg-slate-200 py-16 sm:py-24 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
+              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-neutral-900 mb-4">
+                Coleção Masculina
+              </h2>
+              <p className="text-lg text-neutral-700 max-w-xl mb-8 mx-auto sm:mx-0">
+                Estilo e conforto para o dia a dia. Explore as nossas peças desenhadas para o homem moderno.
+              </p>
+              <button className="bg-neutral-900 text-white px-8 py-3 rounded-full font-medium hover:bg-neutral-800 transition transform hover:scale-105">
+                Explorar Coleção
+              </button>
+            </div>
+          </div>
+
+          {/* Mens Main Content */}
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            {/* Mens Filters */}
+            <div className="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+              <h3 className="text-2xl font-semibold">Nossas Peças</h3>
+              
+              <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 hide-scrollbar">
+                <Filter size={18} className="text-neutral-400 mr-2 shrink-0 hidden sm:block" />
+                {MENS_CATEGORIES.map(category => (
+                  <button
+                    key={category}
+                    onClick={() => setActiveMensCategory(category)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
+                      activeMensCategory === category 
+                        ? 'bg-neutral-900 text-white' 
+                        : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Mens Product Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+              {filteredMensProducts.map((product) => (
+                <div key={product.id} className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                  {/* Image Container */}
+                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+                    <img
+                      src={product.image}
+                      alt={`Foto de ${product.name}`}
+                      onError={handleImageError}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    
+                    {/* Overlay actions */}
+                    <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-gradient-to-t from-black/60 to-transparent flex justify-center gap-3">
+                      <button className="bg-white/90 backdrop-blur text-neutral-900 p-3 rounded-full hover:bg-white hover:text-blue-600 transition-colors shadow-lg">
+                        <Heart size={20} />
+                      </button>
+                      <button className="bg-neutral-900 text-white px-6 py-3 rounded-full font-medium hover:bg-neutral-800 transition-colors shadow-lg flex-1 flex items-center justify-center gap-2">
+                        <ShoppingBag size={18} />
+                        Adicionar
+                      </button>
+                    </div>
+                    
+                    {/* Category Badge */}
+                    <div className="absolute top-4 left-4 bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full text-neutral-700">
+                      {product.category}
+                    </div>
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="p-5 flex flex-col flex-1">
+                    <h4 className="text-lg font-medium text-neutral-900 mb-1">{product.name}</h4>
+                    <div className="flex justify-between items-center mt-auto pt-2">
+                      <span className="text-xl font-bold text-neutral-900">{product.price}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Empty State */}
+            {filteredMensProducts.length === 0 && (
+              <div className="text-center py-20">
+                <p className="text-neutral-500 text-lg">Nenhuma peça encontrada nesta categoria.</p>
+                <button 
+                  onClick={() => setActiveMensCategory('Todos')}
+                  className="mt-4 text-blue-600 font-medium hover:underline"
+                >
+                  Ver todas as roupas
+                </button>
+              </div>
+            )}
+          </main>
+        </>
+      ) : (
+        <>
+          {/* iPhones Hero Section */}
+          <div className="bg-neutral-900 py-16 sm:py-24 relative overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center sm:text-left">
+              <h2 className="text-4xl sm:text-5xl font-serif font-bold text-white mb-4">
+                Linha iPhone
+              </h2>
+              <p className="text-lg text-neutral-300 max-w-xl mb-8 mx-auto sm:mx-0">
+                Poder. Beleza. Inovação. Encontre o iPhone perfeito para si com as melhores condições e tecnologia de ponta.
+              </p>
+            </div>
+          </div>
+
+          {/* iPhones Main Content */}
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h3 className="text-2xl font-semibold mb-10">Modelos Disponíveis</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {IPHONES.map((product) => (
+                <div key={product.id} className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-neutral-100">
+                  <div className="relative aspect-square overflow-hidden bg-white p-8 flex items-center justify-center">
+                    <img
+                      src={product.image}
+                      alt={`Foto de ${product.name}`}
+                      onError={handleImageError}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute top-4 left-4 bg-neutral-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                      {product.category}
+                    </div>
+                  </div>
+                  <div className="p-5 flex flex-col flex-1 border-t border-neutral-100">
+                    <h4 className="text-lg font-medium text-neutral-900 mb-1">{product.name}</h4>
+                    <div className="flex justify-between items-center mt-auto pt-4">
+                      <span className="text-xl font-bold text-neutral-900">{product.price}</span>
+                    </div>
+                    <button className="mt-4 w-full bg-blue-600 text-white px-4 py-2.5 rounded-xl font-medium hover:bg-blue-700 transition-colors flex justify-center items-center gap-2">
+                      <ShoppingBag size={18} />
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </main>
+        </>
+      )}
+      
+      {/* CSS extra para esconder barra de rolagem nos botões de filtro no mobile */}
+      <style dangerouslySetInnerHTML={{__html: `
+        .hide-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .hide-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}} />
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```
